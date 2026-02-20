@@ -29,14 +29,15 @@ app = FastAPI(
 )
 
 # Enable CORS (important for Streamlit frontend)
+FRONTEND_URL = os.getenv("FRONTEND_URL")
+
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],  # In production, restrict this
+    allow_origins=[FRONTEND_URL],
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
 )
-
 
 # ---------------------------------------------------
 # Request Schema (Pydantic v2)
